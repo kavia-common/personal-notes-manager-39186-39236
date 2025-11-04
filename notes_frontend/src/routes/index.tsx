@@ -11,7 +11,7 @@ import { NotesList } from "~/components/NotesList";
 import { NoteEditor } from "~/components/NoteEditor";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import type { Note } from "~/lib/notes/types";
-import { notesService } from "~/lib/notes/service";
+import { list as listNotes, create as createNote, update as updateNote, remove as removeNote } from "~/lib/notes/service";
 
 // PUBLIC_INTERFACE
 export default component$(() => {
@@ -28,7 +28,7 @@ export default component$(() => {
   });
 
   const refresh = $(async () => {
-    const list = await notesService.list({ q: state.query });
+    const list = await listNotes({ q: state.query });
     state.notes = list;
     state.filtered = list;
     if (state.selectedId) {
@@ -67,7 +67,7 @@ export default component$(() => {
   });
 
   const handleNewNote$ = $(async () => {
-    const created = await notesService.create({ title: "Untitled", content: "" });
+    const created = await createNote({ title: "Untitled", content: "" });
     await refresh();
     state.selectedId = created.id;
     state.selected = created;
@@ -79,7 +79,7 @@ export default component$(() => {
   const handleChange$ = $(async (next: { title: string; content: string }) => {
     if (!state.selectedId) return;
     state.saving = true;
-    await notesService.update(state.selectedId, next);
+    await updateNote(state.selectedId, next);
     await refresh();
     state.saving = false;
   });
@@ -90,7 +90,7 @@ export default component$(() => {
 
   const confirmDelete$ = $(async () => {
     if (!state.selectedId) return;
-    await notesService.remove(state.selectedId);
+    await removeNote(state.selectedId);
     state.confirmDeleteOpen = false;
     await refresh();
     // After deletion, select first item if any
