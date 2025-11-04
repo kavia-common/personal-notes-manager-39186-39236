@@ -59,6 +59,9 @@ export default defineConfig(({ command, mode }): UserConfig => {
         // Do cache the server response in preview (non-adapter production build)
         "Cache-Control": "public, max-age=600",
       },
+      // Bind preview to the same host/port the platform expects (port 3000)
+      port: 3000,
+      host: "0.0.0.0",
     },
   };
 });
