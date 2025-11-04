@@ -1,0 +1,120 @@
+:root {
+  --color-primary: #2563EB;
+  --color-secondary: #F59E0B;
+  --color-success: #F59E0B;
+  --color-error: #EF4444;
+  --color-bg: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+
+  --border: 1px solid #e5e7eb;
+
+  --gradient-subtle: linear-gradient(135deg, rgba(59,130,246,0.10) 0%, rgba(249,250,251,1) 100%);
+
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.app-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.app-content {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .app-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Utils */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .9rem;
+  border-radius: var(--radius-md);
+  border: var(--border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s ease, border-color .2s ease, transform .05s ease;
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.btn:hover {
+  background: #f3f4f6;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--color-primary);
+  border-color: rgba(37, 99, 235, 0.6);
+  color: white;
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+.btn-danger {
+  background: var(--color-error);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: white;
+}
+.input, .textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  border-radius: var(--radius-md);
+  border: var(--border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+.input:focus, .textarea:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+.label {
+  display: block;
+  font-size: .85rem;
+  color: var(--color-muted);
+  margin-bottom: .35rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.header-gradient {
+  background: var(--gradient-subtle);
+}
